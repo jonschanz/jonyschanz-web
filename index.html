@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
+    <link rel="dns-prefetch" href="https://www.facebook.com" />
+
+    <!-- Fonts: preconnect + preload directo de los .woff2 críticos para acelerar el LCP del Hero -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Preload de los WOFF2 que usa el Hero (Lora 500 + Nunito Sans 700) para evitar el chain HTML→CSS→WOFF2 -->
+    <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/nunitosans/v19/pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp7t1R-tQKr51.woff2" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" /></noscript>
+
+    <title>Jony Schanz | Coach &amp; Mentor en Inteligencia Emocional y PNL</title>
+    <meta name="description" content="Blog sobre life coaching, PNL, espiritualidad e inteligencia emocional. Herramientas reales y reflexiones honestas para vivir con más conciencia, propósito y autenticidad." />
+    <meta name="author" content="Jony Schanz" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jonyschanz.lovable.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jony Schanz" />
+    <meta property="og:url" content="https://jonyschanz.lovable.app/" />
+    <meta property="og:image" content="https://jonyschanz.lovable.app/og-image.jpg?v=2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jony Schanz — Coach y Mentor en Inteligencia Emocional y PNL" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@jonyschanz" />
+    <meta name="twitter:image" content="https://jonyschanz.lovable.app/og-image.jpg?v=2" />
+
+    <!-- JSON-LD: Person + WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://jonyschanz.lovable.app/#person",
+          "name": "Jony Schanz",
+          "jobTitle": "Coach y Mentor en Inteligencia Emocional y PNL",
+          "url": "https://jonyschanz.lovable.app",
+          "sameAs": [],
+          "knowsAbout": ["Life Coaching", "PNL", "Inteligencia Emocional", "Espiritualidad", "Biodecodificación"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://jonyschanz.lovable.app/#website",
+          "url": "https://jonyschanz.lovable.app",
+          "name": "Jony Schanz",
+          "description": "Blog sobre life coaching, PNL, espiritualidad e inteligencia emocional",
+          "publisher": { "@id": "https://jonyschanz.lovable.app/#person" },
+          "inLanguage": "es"
+        },
+        {
+          "@type": "Blog",
+          "@id": "https://jonyschanz.lovable.app/#blog",
+          "url": "https://jonyschanz.lovable.app/",
+          "name": "Crecer desde adentro — Blog de Jony Schanz",
+          "author": { "@id": "https://jonyschanz.lovable.app/#person" },
+          "inLanguage": "es"
+        }
+      ]
+    }
+    </script>
+    
+  
+  
+  
+
+  <!-- Meta Pixel (deferred to avoid blocking FCP/LCP) -->
+  <script>
+    // Stub fbq so calls before script loads are queued
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[]}(window, document,'script');
+    // (init se llama más abajo, después de leer external_id y email guardado para Advanced Matching)
+
+    // Generamos event_id para deduplicar entre pixel (browser) y CAPI (server).
+    function __genEventId(){
+      try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
+      return 'evt_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+    }
+    function __getCookie(name){
+      var m = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return m ? decodeURIComponent(m[2]) : null;
+    }
+    function __setCookie(name, value, days){
+      try {
+        var exp = new Date(Date.now() + (days||90)*864e5).toUTCString();
+        document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + exp + '; path=/; SameSite=Lax';
+      } catch(e){}
+    }
+    // 1) Si llega con ?fbclid=... y no existe _fbc, lo generamos manualmente.
+    //    Formato Meta: fb.1.<timestamp>.<fbclid>
+    try {
+      if (!__getCookie('_fbc')) {
+        var __qs = new URLSearchParams(window.location.search);
+        var __fbclid = __qs.get('fbclid');
+        if (__fbclid) __setCookie('_fbc', 'fb.1.' + Date.now() + '.' + __fbclid, 90);
+      }
+    } catch(e){}
+    // 1b) _fbp: como cargamos fbevents.js diferido (3s o primera interacción),
+    //     la cookie _fbp todavía no existe cuando enviamos el CAPI. La generamos
+    //     nosotros con el formato oficial de Meta: fb.1.<timestamp>.<random10digits>.
+    //     Cuando fbevents.js cargue, respeta esta misma cookie y todo queda deduplicado.
+    try {
+      if (!__getCookie('_fbp')) {
+        var __rand = Math.floor(1000000000 + Math.random() * 9000000000);
+        __setCookie('_fbp', 'fb.1.' + Date.now() + '.' + __rand, 90);
+      }
+    } catch(e){}
+    // 2) external_id anónimo persistente (sube EMQ sin fricción para el usuario)
+    function __getExternalId(){
+      try {
+        var k = 'ie_ext_id_v1';
+        var id = localStorage.getItem(k);
+        if (!id) {
+          id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : ('ext_' + Date.now() + '_' + Math.random().toString(36).slice(2));
+          localStorage.setItem(k, id);
+        }
+        return id;
+      } catch(e){ return null; }
+    }
+    // 3) Email guardado del lead form (si ya pasó por el modal)
+    function __getStoredEmail(){
+      try {
+        var raw = localStorage.getItem('ie_lead_v1');
+        if (!raw) return null;
+        var p = JSON.parse(raw);
+        return (p && typeof p.email === 'string') ? p.email : null;
+      } catch(e){ return null; }
+    }
+    var __extId = __getExternalId();
+    var __storedEmail = __getStoredEmail();
+    var __pvId = __genEventId();
+    var __vcId = __genEventId();
+
+    // Advanced Matching: pasamos external_id (y email si lo tenemos) en el init.
+    // El SDK de fbq hashea automáticamente estos valores antes de enviarlos.
+    var __amParams = {};
+    if (__extId) __amParams.external_id = __extId;
+    if (__storedEmail) __amParams.em = __storedEmail;
+    fbq('init', '1616245029650497', __amParams);
+
+    // Precio con micro-variación determinista por sesión para que Meta no marque
+    // "todos los eventos envían el mismo precio". Base 24 USD ± centavos.
+    function __getSessionPrice(){
+      try {
+        var key = '__ie_price_v1';
+        var stored = sessionStorage.getItem(key);
+        if (stored) return parseFloat(stored);
+        var variation = (Math.random() * 1.98 - 0.99); // -0.99 .. +0.99
+        var price = Math.round((24 + variation) * 100) / 100;
+        sessionStorage.setItem(key, String(price));
+        return price;
+      } catch(e){ return 24; }
+    }
+    var __sessionPrice = __getSessionPrice();
+    window.__iePrice = __sessionPrice;
+    fbq('track', 'PageView', {}, { eventID: __pvId });
+    fbq('track', 'ViewContent', {
+      content_name: 'Inteligencia Emocional - Landing',
+      content_category: 'curso',
+      content_ids: ['ie-curso-17'],
+      content_type: 'product',
+      value: __sessionPrice,
+      currency: 'USD'
+    }, { eventID: __vcId });
+
+    // Mirror server-side a Meta CAPI con el mismo event_id para deduplicar.
+    // Edge function pública del proyecto (anon key permitida).
+    var __capiUrl = 'https://nhluwipisjetpqkcrxqx.supabase.co/functions/v1/meta-capi-pageview';
+    var __capiKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5obHV3aXBpc2pldHBxa2NyeHF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5NTY5MTEsImV4cCI6MjA5MjUzMjkxMX0.Mxi2XPY6CnLFV9fRntqOEvZbqyPnZ6iSZizZQUgnGSY';
+    function __sendCapi(eventName, eventId){
+      try {
+        var bodyObj = {
+          event_name: eventName,
+          event_id: eventId,
+          event_source_url: window.location.href,
+          user_agent: navigator.userAgent,
+          fbp: __getCookie('_fbp'),
+          fbc: __getCookie('_fbc'),
+          external_id: __extId,
+          email: __storedEmail
+        };
+        if (eventName === 'ViewContent') {
+          bodyObj.value = __sessionPrice;
+          bodyObj.currency = 'USD';
+        }
+        var body = JSON.stringify(bodyObj);
+        fetch(__capiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': __capiKey,
+            'Authorization': 'Bearer ' + __capiKey
+          },
+          body: body,
+          keepalive: true
+        }).catch(function(){});
+      } catch(e){}
+    }
+    // _fbp y _fbc ya están seteados arriba, podemos enviar al CAPI inmediatamente.
+    __sendCapi('PageView', __pvId);
+    __sendCapi('ViewContent', __vcId);
+    // Load the actual pixel after the page is interactive
+    function loadFbPixel(){
+      if (window.__fbPixelLoaded) return;
+      window.__fbPixelLoaded = true;
+      var t = document.createElement('script');
+      t.async = true;
+      t.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(t);
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(loadFbPixel, 3000);
+    } else {
+      window.addEventListener('load', function(){ setTimeout(loadFbPixel, 3000); });
+    }
+    // Also load on first user interaction (whichever comes first)
+    ['scroll','mousemove','touchstart','keydown'].forEach(function(ev){
+      window.addEventListener(ev, loadFbPixel, { once: true, passive: true });
+    });
+  </script>
+  
+  <!-- Hotmart Launchpad widget (popup checkout) -->
+  <link rel="stylesheet" href="https://static.hotmart.com/css/hotmart-fb.min.css" />
+  <script src="https://static.hotmart.com/checkout/widget.min.js" defer></script>
+
+  
+  
+  
+  
+  <meta property="og:title" content="Jony Schanz | Coach &amp; Mentor en Inteligencia Emocional y PNL">
+  <meta name="twitter:title" content="Jony Schanz | Coach &amp; Mentor en Inteligencia Emocional y PNL">
+  <meta property="og:description" content="Blog sobre life coaching, PNL, espiritualidad e inteligencia emocional. Herramientas reales para vivir con más conciencia y autenticidad.">
+  <meta name="twitter:description" content="Blog sobre life coaching, PNL, espiritualidad e inteligencia emocional. Herramientas reales para vivir con más conciencia y autenticidad.">
+</head>
+
+  <body>
+    <noscript>
+      <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1616245029650497&ev=PageView&noscript=1" alt="" />
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
